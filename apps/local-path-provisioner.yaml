@@ -1,0 +1,17 @@
+# local-path-provisioner v0.0.37, instalat acum din manifestul upstream.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: local-path-provisioner
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-5"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Antoniu12/homelab-gitops.git
+    targetRevision: main
+    path: platform/local-path-provisioner
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: local-path-storage

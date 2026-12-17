@@ -1,0 +1,22 @@
+# ArgoCD v3.6.6 din manifestul oficial (versiune fixată).
+# Prima instalare (bootstrap), o singură dată:
+#   kubectl create namespace argocd
+#   kubectl apply -k platform/argocd --server-side
+# După aceea, ArgoCD se gestionează singur prin apps/argocd.yaml.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: argocd
+resources:
+  - namespace.yaml
+  - https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.6/manifests/install.yaml
+  - ingress.yaml
+patches:
+  # TLS e terminat de ingress-nginx, deci argocd-server servește HTTP în spate.
+  - target:
+      kind: ConfigMap
+      name: argocd-cmd-params-cm
+    patch: |-
+      - op: add
+        path: /data
+        value:
+          server.insecure: "true"

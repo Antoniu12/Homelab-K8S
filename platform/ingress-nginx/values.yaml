@@ -1,0 +1,7 @@
+# Identic cu valorile release-ului Helm actual.
+controller:
+  service:
+    type: NodePort
+    nodePorts:
+      http: 30080
+      https: 30443

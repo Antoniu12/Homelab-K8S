@@ -1,0 +1,23 @@
+# Preia release-ul Helm existent "ingress-nginx" (chart 4.15.1) fără să-l recreeze.
+# Atenție: ingress-nginx e retras upstream din martie 2026; de migrat spre Gateway API.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ingress-nginx
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://kubernetes.github.io/ingress-nginx
+      chart: ingress-nginx
+      targetRevision: 4.15.1
+      helm:
+        releaseName: ingress-nginx
+        valueFiles:
+          - $values/platform/ingress-nginx/values.yaml
+    - repoURL: https://github.com/Antoniu12/homelab-gitops.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ingress-nginx

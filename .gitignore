@@ -1,0 +1,8 @@
+# Repo public: niciun secret în clar.
+*.secret.yaml
+*-secret.yaml
+*.unsealed.yaml
+*.env
+*.key
+*.pem
+kubeconfig*

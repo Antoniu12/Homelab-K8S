@@ -1,0 +1,24 @@
+# Singurul fișier aplicat manual, după ce ArgoCD rulează:
+#   kubectl apply -f bootstrap/root.yaml
+# Creează Application-ul "root", care citește folderul apps/ (app-of-apps).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Antoniu12/homelab-gitops.git
+    targetRevision: main
+    path: apps
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    # root doar creează/actualizează Application-urile copil; nu șterge nimic automat.
+    automated:
+      prune: false
+      selfHeal: true
