@@ -5,4 +5,4 @@ resources:
   - namespace.yaml
   - pvc.yaml
   - deployment.yaml
-  # - sealedsecret.yaml   # după ce rulează Sealed Secrets, vezi README
+  # - sealedsecret.yaml   # once Sealed Secrets is running, see README

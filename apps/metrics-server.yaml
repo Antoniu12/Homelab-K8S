@@ -1,4 +1,4 @@
-# NOU (nu există încă în cluster): face să meargă kubectl top și HPA.
+# NEW (not in the cluster yet): enables kubectl top and HPA.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

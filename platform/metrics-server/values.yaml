@@ -1,3 +1,3 @@
-# Certificatele kubelet din kubeadm sunt self-signed, deci fără verificare TLS spre kubelet.
+# kubeadm kubelet certificates are self-signed, so skip TLS verification to the kubelet.
 args:
   - --kubelet-insecure-tls

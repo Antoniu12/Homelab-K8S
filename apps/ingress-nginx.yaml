@@ -1,5 +1,5 @@
-# Preia release-ul Helm existent "ingress-nginx" (chart 4.15.1) fără să-l recreeze.
-# Atenție: ingress-nginx e retras upstream din martie 2026; de migrat spre Gateway API.
+# Adopts the existing Helm release "ingress-nginx" (chart 4.15.1) without recreating it.
+# Note: ingress-nginx was retired upstream in March 2026; plan a move to Gateway API.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

@@ -1,4 +1,4 @@
-# local-path-provisioner v0.0.37, instalat acum din manifestul upstream.
+# local-path-provisioner v0.0.37, currently installed from the upstream manifest.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

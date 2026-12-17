@@ -1,4 +1,4 @@
-# Copie a Ingress-ului aplicat manual în cluster.
+# Copy of the Ingress that was applied by hand in the cluster.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:

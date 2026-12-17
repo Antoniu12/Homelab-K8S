@@ -1,6 +1,6 @@
-# Singurul fișier aplicat manual, după ce ArgoCD rulează:
+# The only file applied by hand, once ArgoCD is running:
 #   kubectl apply -f bootstrap/root.yaml
-# Creează Application-ul "root", care citește folderul apps/ (app-of-apps).
+# Creates the "root" Application, which reads the apps/ folder (app-of-apps).
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -18,7 +18,7 @@ spec:
     server: https://kubernetes.default.svc
     namespace: argocd
   syncPolicy:
-    # root doar creează/actualizează Application-urile copil; nu șterge nimic automat.
+    # root only creates/updates the child Applications; it never deletes anything automatically.
     automated:
       prune: false
       selfHeal: true

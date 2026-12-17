@@ -1,5 +1,5 @@
-# Accesibil prin ingress-nginx la http://argocd.k8s.home:30080
-# (adaugă argocd.k8s.home în DNS-ul local / hosts, ca grafana.k8s.home).
+# Reachable through ingress-nginx at http://argocd.k8s.home:30080
+# (add argocd.k8s.home to local DNS / hosts, like grafana.k8s.home).
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:

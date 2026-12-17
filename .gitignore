@@ -1,4 +1,4 @@
-# Repo public: niciun secret în clar.
+# Public repo: no plaintext secrets.
 *.secret.yaml
 *-secret.yaml
 *.unsealed.yaml

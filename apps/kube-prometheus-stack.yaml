@@ -1,5 +1,5 @@
-# Preia release-ul Helm existent "prometheus-stack" (kube-prometheus-stack 90.1.0)
-# plus resursele aplicate manual (Ingress Grafana) din observability/extras.
+# Adopts the existing Helm release "prometheus-stack" (kube-prometheus-stack 90.1.0)
+# plus the manually applied resources (Grafana Ingress) in observability/extras.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -26,5 +26,5 @@ spec:
     namespace: observability
   syncPolicy:
     syncOptions:
-      # CRD-urile Prometheus Operator sunt prea mari pentru client-side apply.
+      # The Prometheus Operator CRDs are too large for client-side apply.
       - ServerSideApply=true

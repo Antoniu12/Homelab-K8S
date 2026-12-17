@@ -1,4 +1,4 @@
-# Identic cu valorile release-ului Helm actual.
+# Same values as the current Helm release.
 controller:
   service:
     type: NodePort

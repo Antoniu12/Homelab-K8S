@@ -1,13 +1,13 @@
-# Valori pentru release-ul "prometheus-stack" (kube-prometheus-stack 90.1.0).
-# Faza 1 = oglindă exactă a clusterului: release-ul a fost instalat cu valori implicite,
-# singura diferență e Service-ul Grafana, modificat manual pe NodePort 30300.
+# Values for the "prometheus-stack" release (kube-prometheus-stack 90.1.0).
+# Phase 1 = exact mirror of the cluster: the release was installed with default values;
+# the only difference is the Grafana Service, patched by hand to NodePort 30300.
 grafana:
   service:
     type: NodePort
     nodePort: 30300
 
-# Faza 2 (după adoptare, la un commit separat): decomentează ca să păstrezi datele
-# la restart și să limitezi memoria pe workerii de 4 GiB.
+# Phase 2 (after adoption, in a separate commit): uncomment to keep data across
+# restarts and to cap memory on the 4 GiB workers.
 #
 # prometheus:
 #   prometheusSpec:

@@ -1,28 +1,28 @@
 # Homelab-K8S
 
-GitOps pentru clusterul Kubernetes din homelab (Proxmox, kubeadm, 1 control-plane + 2 workeri),
-gestionat de ArgoCD cu modelul **app-of-apps**. VM-urile și nodurile sunt în Terraform,
-în repo-ul [HomeLab](https://github.com/Antoniu12/HomeLab).
+GitOps for the homelab Kubernetes cluster (Proxmox, kubeadm, 1 control plane + 2 workers),
+managed by ArgoCD using the **app-of-apps** pattern. The VMs and nodes live in Terraform,
+in the [HomeLab](https://github.com/Antoniu12/HomeLab) repo.
 
 ```
-bootstrap/root.yaml          Application "root" -> apps/   (singurul aplicat manual)
-apps/                        un Application ArgoCD per componentă
+bootstrap/root.yaml          "root" Application -> apps/   (the only file applied by hand)
+apps/                        one ArgoCD Application per component
 platform/                    ArgoCD, local-path, ingress-nginx, metrics-server, sealed-secrets
-observability/               valori kube-prometheus-stack + Ingress Grafana
-workloads/fitbit-scraper/    aplicația fitbit (Kustomize)
+observability/               kube-prometheus-stack values + Grafana Ingress
+workloads/fitbit-scraper/    the fitbit app (Kustomize)
 ```
 
-| Application | Sursă | Stare în cluster |
+| Application | Source | State in the cluster |
 | --- | --- | --- |
-| argocd | manifest oficial v3.6.6 | nou |
-| sealed-secrets | chart sealed-secrets 2.22.0 | nou |
-| local-path-provisioner | manifest upstream v0.0.37 | adoptat |
-| metrics-server | chart metrics-server 3.14.0 | nou |
-| ingress-nginx | chart ingress-nginx 4.15.1, release `ingress-nginx` | adoptat |
-| kube-prometheus-stack | chart 90.1.0, release `prometheus-stack` + Ingress Grafana | adoptat |
-| fitbit-scraper | Kustomize | adoptat parțial (Deployment nou cu replicas 0) |
+| argocd | official manifest v3.6.6 | new |
+| sealed-secrets | sealed-secrets chart 2.22.0 | new |
+| local-path-provisioner | upstream manifest v0.0.37 | adopted |
+| metrics-server | metrics-server chart 3.14.0 | new |
+| ingress-nginx | ingress-nginx chart 4.15.1, release `ingress-nginx` | adopted |
+| kube-prometheus-stack | chart 90.1.0, release `prometheus-stack` + Grafana Ingress | adopted |
+| fitbit-scraper | Kustomize | partly adopted (new Deployment with replicas 0) |
 
-Rămân în afara ArgoCD: Calico/tigera-operator (rețeaua de care depinde ArgoCD) și componentele kubeadm din `kube-system`.
+Kept outside ArgoCD: Calico/tigera-operator (the network ArgoCD itself depends on) and the kubeadm components in `kube-system`.
 
 ## Bootstrap
 
@@ -33,29 +33,29 @@ kubectl -n argocd rollout status deploy/argocd-server
 kubectl apply -f bootstrap/root.yaml
 ```
 
-Parola inițială pentru utilizatorul `admin`:
+Initial password for the `admin` user:
 
 ```powershell
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | ForEach-Object { [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($_)) }
 ```
 
-Application-urile copil au sync **manual**. Pentru fiecare: verifici diff-ul în UI, dai Sync,
-apoi activezi auto-sync când diff-ul e curat. După adoptare nu mai rulezi `helm upgrade` din CLI.
+Child Applications sync **manually**. For each one: review the diff in the UI, click Sync,
+then turn on auto-sync once the diff is clean. After adoption, stop running `helm upgrade` from the CLI.
 
-## Secrete
+## Secrets
 
-Repo-ul e public, deci niciun `Secret` în clar. Secretele intră ca `SealedSecret`:
+This repo is public, so no plaintext `Secret` objects. Secrets go in as `SealedSecret`:
 
 ```powershell
 kubectl -n fitbit-scraper get secret google-health-credentials -o yaml | kubeseal --format yaml > workloads/fitbit-scraper/sealedsecret.yaml
 ```
 
-Apoi decomentezi `sealedsecret.yaml` în `workloads/fitbit-scraper/kustomization.yaml`.
-Fă un backup al cheii controller-ului (`kubectl -n kube-system get secret -l sealedsecrets.bitnami.com/sealed-secrets-key -o yaml`)
-și păstreaz-o în afara Git: fără ea, secretele criptate nu mai pot fi decriptate după o reinstalare a clusterului.
+Then uncomment `sealedsecret.yaml` in `workloads/fitbit-scraper/kustomization.yaml`.
+Back up the controller key (`kubectl -n kube-system get secret -l sealedsecrets.bitnami.com/sealed-secrets-key -o yaml`)
+and keep it outside Git: without it, the sealed secrets can't be decrypted after a cluster rebuild.
 
-## De făcut după adoptare
+## After adoption
 
-- Persistență și limite pentru Prometheus/Grafana (blocul comentat din `observability/values.yaml`).
-- NetworkPolicy și Pod Security Admission pe namespace-urile de aplicații.
-- Migrare de la ingress-nginx (retras upstream în martie 2026) la Gateway API.
+- Persistence and limits for Prometheus/Grafana (the commented block in `observability/values.yaml`).
+- NetworkPolicies and Pod Security Admission on the app namespaces.
+- Move from ingress-nginx (retired upstream in March 2026) to Gateway API.

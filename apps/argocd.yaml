@@ -1,4 +1,4 @@
-# ArgoCD se gestionează singur, din manifestul oficial pinned în platform/argocd.
+# ArgoCD manages itself from the pinned official manifest in platform/argocd.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

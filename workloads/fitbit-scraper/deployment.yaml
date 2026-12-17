@@ -1,6 +1,6 @@
-# În cluster acum există doar pod-ul manual "fitbit-google-auth" (Error, restartPolicy Never).
-# Aici e aceeași configurație ca Deployment, cu replicas: 0, ca sync-ul să nu pornească nimic nou.
-# Pune replicas: 1 după ce tokenul OAuth e valid în PVC.
+# The cluster currently only has the hand-made pod "fitbit-google-auth" (Error, restartPolicy Never).
+# This is the same config as a Deployment with replicas: 0, so a sync starts nothing new.
+# Set replicas: 1 once a valid OAuth token is in the PVC.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -11,7 +11,7 @@ spec:
     matchLabels:
       app: fitbit-fetch-data
   strategy:
-    type: Recreate   # PVC RWO, un singur pod o dată
+    type: Recreate   # RWO PVC, one pod at a time
   template:
     metadata:
       labels:
@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: fitbit-fetch-data
-          # TODO: fixează un tag sau digest în loc de :latest
+          # TODO: pin a tag or digest instead of :latest
           image: thisisarpanghosh/fitbit-fetch-data:latest
           env:
             - name: HEALTH_API_PROVIDER

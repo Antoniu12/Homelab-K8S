@@ -1,2 +1,2 @@
-# Numele implicit pe care îl caută kubeseal.
+# The default name kubeseal looks for.
 fullnameOverride: sealed-secrets-controller
