@@ -14,7 +14,7 @@ spec:
         releaseName: metrics-server
         valueFiles:
           - $values/platform/metrics-server/values.yaml
-    - repoURL: https://github.com/Antoniu12/homelab-gitops.git
+    - repoURL: https://github.com/Antoniu12/Homelab-K8S.git
       targetRevision: main
       ref: values
   destination:

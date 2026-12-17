@@ -15,10 +15,10 @@ spec:
         releaseName: prometheus-stack
         valueFiles:
           - $values/observability/values.yaml
-    - repoURL: https://github.com/Antoniu12/homelab-gitops.git
+    - repoURL: https://github.com/Antoniu12/Homelab-K8S.git
       targetRevision: main
       ref: values
-    - repoURL: https://github.com/Antoniu12/homelab-gitops.git
+    - repoURL: https://github.com/Antoniu12/Homelab-K8S.git
       targetRevision: main
       path: observability/extras
   destination:

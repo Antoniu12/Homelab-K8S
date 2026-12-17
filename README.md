@@ -1,4 +1,4 @@
-# homelab-gitops
+# Homelab-K8S
 
 GitOps pentru clusterul Kubernetes din homelab (Proxmox, kubeadm, 1 control-plane + 2 workeri),
 gestionat de ArgoCD cu modelul **app-of-apps**. VM-urile și nodurile sunt în Terraform,

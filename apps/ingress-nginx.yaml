@@ -15,7 +15,7 @@ spec:
         releaseName: ingress-nginx
         valueFiles:
           - $values/platform/ingress-nginx/values.yaml
-    - repoURL: https://github.com/Antoniu12/homelab-gitops.git
+    - repoURL: https://github.com/Antoniu12/Homelab-K8S.git
       targetRevision: main
       ref: values
   destination:

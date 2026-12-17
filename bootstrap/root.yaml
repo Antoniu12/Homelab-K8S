@@ -11,7 +11,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/Antoniu12/homelab-gitops.git
+    repoURL: https://github.com/Antoniu12/Homelab-K8S.git
     targetRevision: main
     path: apps
   destination:
