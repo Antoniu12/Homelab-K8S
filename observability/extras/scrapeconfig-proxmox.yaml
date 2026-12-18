@@ -1,0 +1,22 @@
+# Scrapes node_exporter running directly on the Proxmox VE host (Debian package
+# prometheus-node-exporter, port 9100). The host is outside the cluster, so there is
+# no Service to discover: a ScrapeConfig with a static target is the operator's way
+# to add one (the old alternative was prometheus.prometheusSpec.additionalScrapeConfigs).
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: proxmox-node
+  labels:
+    # kube-prometheus-stack only picks up ScrapeConfigs with this label.
+    release: prometheus-stack
+spec:
+  jobName: proxmox-node
+  scrapeInterval: 30s
+  staticConfigs:
+    - targets: ["192.168.1.17:9100"]
+      labels:
+        nodename: pve
+  relabelings:
+    # Show the host by name instead of IP:port.
+    - targetLabel: instance
+      replacement: pve
