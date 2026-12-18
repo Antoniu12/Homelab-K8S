@@ -54,6 +54,41 @@ Then uncomment `sealedsecret.yaml` in `workloads/fitbit-scraper/kustomization.ya
 Back up the controller key (`kubectl -n kube-system get secret -l sealedsecrets.bitnami.com/sealed-secrets-key -o yaml`)
 and keep it outside Git: without it, the sealed secrets can't be decrypted after a cluster rebuild.
 
+## Fitbit dashboard
+
+The dashboard (`observability/extras/dashboards/fitbit-health.json`) is adapted from
+[arpanghosh8453/fitbit-grafana](https://github.com/arpanghosh8453/fitbit-grafana) and shipped as the
+ConfigMap `grafana-dashboard-fitbit` (label `grafana_dashboard: "1"`), which the Grafana sidecar loads.
+It expects an InfluxDB datasource with uid `fitbit-influxdb`. The datasource holds a password, so it is
+a Secret labelled `grafana_datasource: "1"`, created outside Git (file kept locally, never committed):
+
+```yaml
+# fitbit-influxdb.yaml
+apiVersion: 1
+datasources:
+  - name: Fitbit InfluxDB
+    uid: fitbit-influxdb
+    type: influxdb
+    access: proxy
+    url: http://192.168.1.42:8086
+    user: grafana
+    jsonData:
+      dbName: FitbitHealthStats
+      httpMode: GET
+    secureJsonData:
+      password: <grafana user password>
+    editable: false
+```
+
+```powershell
+kubectl -n observability create secret generic grafana-datasource-fitbit --from-file=fitbit-influxdb.yaml --dry-run=client -o yaml |
+  kubectl label --local -f - grafana_datasource=1 -o yaml |
+  kubeseal --format yaml > observability/extras/datasource-fitbit-sealedsecret.yaml
+```
+
+Then uncomment `datasource-fitbit-sealedsecret.yaml` in `observability/extras/kustomization.yaml`.
+Without kubeseal, drop the last pipe and apply the Secret directly with `kubectl apply -f -`.
+
 ## After adoption
 
 - Persistence and limits for Prometheus/Grafana (the commented block in `observability/values.yaml`).

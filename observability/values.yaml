@@ -5,6 +5,10 @@ grafana:
   service:
     type: NodePort
     nodePort: 30300
+  # Grafana 13 no longer bundles the InfluxDB datasource; install it from the catalog.
+  # Needed by the Fitbit dashboard (datasource uid fitbit-influxdb).
+  plugins:
+    - influxdb
 
 # Phase 2 (after adoption, in a separate commit): uncomment to keep data across
 # restarts and to cap memory on the 4 GiB workers.
