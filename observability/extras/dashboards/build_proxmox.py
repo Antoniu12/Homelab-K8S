@@ -95,7 +95,10 @@ panels.append(timeseries(
 panels.append(timeseries(
     "Temperatures", "Every hardware sensor node_exporter can read (CPU package and cores, NVMe, chipset).",
     [target(f'node_hwmon_temp_celsius{{{H}}} * on(chip, sensor) group_left(label) node_hwmon_sensor_label{{{H}}} '
-            f'or node_hwmon_temp_celsius{{{H}}}', "{{chip}} {{label}}{{sensor}}")],
+            # 'or on(chip, sensor)' adds only the sensors that have no label (instead of every sensor
+            # twice); label_replace gives those the sensor name as their label.
+            f'or on(chip, sensor) label_replace(node_hwmon_temp_celsius{{{H}}}, "label", "$1", "sensor", "(.*)")',
+            "{{label}} ({{chip}})")],
     x=16, y=y, w=8, unit="celsius", steps=temp))
 panels[-1]["fieldConfig"]["defaults"].pop("min")
 y += 8

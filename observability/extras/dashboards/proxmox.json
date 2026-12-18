@@ -1028,9 +1028,9 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "node_hwmon_temp_celsius{job=\"proxmox-node\"} * on(chip, sensor) group_left(label) node_hwmon_sensor_label{job=\"proxmox-node\"} or node_hwmon_temp_celsius{job=\"proxmox-node\"}",
+          "expr": "node_hwmon_temp_celsius{job=\"proxmox-node\"} * on(chip, sensor) group_left(label) node_hwmon_sensor_label{job=\"proxmox-node\"} or on(chip, sensor) label_replace(node_hwmon_temp_celsius{job=\"proxmox-node\"}, \"label\", \"$1\", \"sensor\", \"(.*)\")",
           "refId": "A",
-          "legendFormat": "{{chip}} {{label}}{{sensor}}"
+          "legendFormat": "{{label}} ({{chip}})"
         }
       ],
       "fieldConfig": {
