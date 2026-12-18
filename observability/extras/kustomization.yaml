@@ -19,3 +19,13 @@ configMapGenerator:
       disableNameSuffixHash: true
       labels:
         grafana_dashboard: "1"
+  # Own overview dashboard with gauges and derived scores, see README.
+  # A separate ConfigMap: client-side apply stores the whole object in an annotation
+  # limited to 256 KiB, and both dashboards together are bigger than that.
+  - name: grafana-dashboard-health-overview
+    files:
+      - fitbit-overview.json=dashboards/fitbit-overview.json
+    options:
+      disableNameSuffixHash: true
+      labels:
+        grafana_dashboard: "1"

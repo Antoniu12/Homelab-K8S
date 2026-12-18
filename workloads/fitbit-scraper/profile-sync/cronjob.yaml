@@ -1,0 +1,60 @@
+# Daily sync of the Google Health profile age and Fitbit's native VO2 max into InfluxDB
+# (see sync.py). Reads the collector's token file read-only.
+# Run it once by hand: kubectl -n fitbit-scraper create job --from=cronjob/fitbit-profile-sync profile-sync-manual
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: fitbit-profile-sync
+spec:
+  schedule: "30 4 * * *"
+  timeZone: Europe/Bucharest
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      ttlSecondsAfterFinished: 86400
+      template:
+        metadata:
+          labels:
+            app: fitbit-profile-sync
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: sync
+              image: python:3.13-slim
+              command: ["python", "-I", "/opt/sync/sync.py"]
+              env:
+                - name: GOOGLE_CLIENT_ID
+                  valueFrom: { secretKeyRef: { name: google-health-credentials, key: GOOGLE_CLIENT_ID } }
+                - name: GOOGLE_CLIENT_SECRET
+                  valueFrom: { secretKeyRef: { name: google-health-credentials, key: GOOGLE_CLIENT_SECRET } }
+                - name: INFLUXDB_USERNAME
+                  valueFrom: { secretKeyRef: { name: google-health-credentials, key: INFLUXDB_USERNAME } }
+                - name: INFLUXDB_PASSWORD
+                  valueFrom: { secretKeyRef: { name: google-health-credentials, key: INFLUXDB_PASSWORD } }
+                - { name: INFLUXDB_HOST, value: "192.168.1.42" }
+                - { name: INFLUXDB_PORT, value: "8086" }
+                - { name: INFLUXDB_DATABASE, value: FitbitHealthStats }
+                - { name: TOKEN_FILE_PATH, value: /app/tokens/fitbit.token }
+                - { name: DEVICENAME, value: Fitbit Air }
+                - { name: LOCAL_TIMEZONE, value: Europe/Bucharest }
+              resources:
+                requests: { cpu: 10m, memory: 32Mi }
+                limits: { memory: 128Mi }
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+              volumeMounts:
+                - { name: script, mountPath: /opt/sync, readOnly: true }
+                - { name: token-store, mountPath: /app/tokens, readOnly: true }
+          volumes:
+            - name: script
+              configMap:
+                name: fitbit-profile-sync
+            # local-path PVC (RWO): the pod is scheduled on the node that holds it.
+            - name: token-store
+              persistentVolumeClaim:
+                claimName: fitbit-token-store
+                readOnly: true

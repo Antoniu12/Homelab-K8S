@@ -5,4 +5,11 @@ resources:
   - namespace.yaml
   - pvc.yaml
   - deployment.yaml
+  - profile-sync/cronjob.yaml
   # - sealedsecret.yaml   # once Sealed Secrets is running, see README
+configMapGenerator:
+  - name: fitbit-profile-sync
+    files:
+      - profile-sync/sync.py
+    options:
+      disableNameSuffixHash: true

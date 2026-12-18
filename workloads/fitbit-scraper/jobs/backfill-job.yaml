@@ -1,0 +1,64 @@
+# One-time historical backfill ("bulk update" mode of fitbit-fetch-data).
+# Not part of kustomization.yaml on purpose: ArgoCD must not re-create it. Run it by hand:
+#
+#   kubectl -n fitbit-scraper scale deploy/fitbit-fetch-data --replicas=0
+#   kubectl apply -f workloads/fitbit-scraper/jobs/backfill-job.yaml
+#   kubectl -n fitbit-scraper logs -f job/fitbit-backfill
+#   # when it logs "Bulk Update Complete" and the job is Complete:
+#   kubectl -n fitbit-scraper scale deploy/fitbit-fetch-data --replicas=1
+#
+# The daily collector is stopped meanwhile so only one process refreshes and writes the
+# token file. Google limits requests per hour, so long ranges take hours; the script waits
+# by itself when it hits the limit. Adjust MANUAL_START_DATE / MANUAL_END_DATE before applying.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fitbit-backfill
+  namespace: fitbit-scraper
+spec:
+  backoffLimit: 0                    # do not restart a half-done backfill automatically
+  activeDeadlineSeconds: 259200      # give up after 3 days
+  ttlSecondsAfterFinished: 604800    # keep the finished pod (and its logs) for a week
+  template:
+    metadata:
+      labels:
+        app: fitbit-backfill
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: fitbit-backfill
+          # Same image as the Deployment; pin it together with the Deployment's tag.
+          image: thisisarpanghosh/fitbit-fetch-data:latest
+          env:
+            - { name: AUTO_DATE_RANGE, value: "False" }
+            - { name: MANUAL_START_DATE, value: "2026-01-01" }
+            - { name: MANUAL_END_DATE, value: "2026-12-17" }
+            - { name: HEALTH_API_PROVIDER, value: google }
+            - name: GOOGLE_CLIENT_ID
+              valueFrom: { secretKeyRef: { name: google-health-credentials, key: GOOGLE_CLIENT_ID } }
+            - name: GOOGLE_CLIENT_SECRET
+              valueFrom: { secretKeyRef: { name: google-health-credentials, key: GOOGLE_CLIENT_SECRET } }
+            - name: INFLUXDB_USERNAME
+              valueFrom: { secretKeyRef: { name: google-health-credentials, key: INFLUXDB_USERNAME } }
+            - name: INFLUXDB_PASSWORD
+              valueFrom: { secretKeyRef: { name: google-health-credentials, key: INFLUXDB_PASSWORD } }
+            - { name: INFLUXDB_VERSION, value: "1" }
+            - { name: INFLUXDB_HOST, value: "192.168.1.42" }
+            - { name: INFLUXDB_PORT, value: "8086" }
+            - { name: INFLUXDB_DATABASE, value: FitbitHealthStats }
+            - { name: TOKEN_FILE_PATH, value: /app/tokens/fitbit.token }
+            - { name: FITBIT_LOG_FILE_PATH, value: /app/logs/fitbit.log }
+            - { name: DEVICENAME, value: Fitbit Air }
+            - { name: LOCAL_TIMEZONE, value: Europe/Bucharest }
+          resources:
+            requests: { cpu: 10m, memory: 64Mi }
+            limits: { memory: 512Mi }
+          volumeMounts:
+            - { name: token-store, mountPath: /app/tokens }
+            - { name: logs, mountPath: /app/logs }
+      volumes:
+        - name: token-store
+          persistentVolumeClaim:
+            claimName: fitbit-token-store
+        - name: logs
+          emptyDir: {}
