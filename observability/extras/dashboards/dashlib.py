@@ -87,7 +87,9 @@ def bargauge(title, desc, targets, x, y, w=8, h=8, unit="percentunit", maxv=1, s
         "gridPos": {"h": h, "w": w, "x": x, "y": y}, "targets": targets,
         "fieldConfig": {"defaults": defaults, "overrides": []},
         "options": {"orientation": "horizontal", "displayMode": "gradient",
-                    "showUnfilled": True, "valueMode": "color", "namePlacement": "left",
+                    "showUnfilled": True, "valueMode": "color", "namePlacement": "top",
+                    # Fixed sizes: auto-sizing makes long names huge and truncated.
+                    "text": {"titleSize": 13, "valueSize": 16}, "minVizHeight": 10,
                     "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": False}},
     }
 

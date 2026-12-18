@@ -1162,7 +1162,12 @@
         "displayMode": "gradient",
         "showUnfilled": true,
         "valueMode": "color",
-        "namePlacement": "left",
+        "namePlacement": "top",
+        "text": {
+          "titleSize": 13,
+          "valueSize": 16
+        },
+        "minVizHeight": 10,
         "reduceOptions": {
           "calcs": [
             "lastNotNull"

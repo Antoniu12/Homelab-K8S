@@ -886,7 +886,12 @@
         "displayMode": "gradient",
         "showUnfilled": true,
         "valueMode": "color",
-        "namePlacement": "left",
+        "namePlacement": "top",
+        "text": {
+          "titleSize": 13,
+          "valueSize": 16
+        },
+        "minVizHeight": 10,
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -917,7 +922,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (node)(kube_pod_container_resource_requests{resource=\"memory\"}) / sum by (node)(kube_node_status_allocatable{resource=\"memory\"})",
+          "expr": "(sum by (node)(kube_pod_container_resource_requests{resource=\"memory\"}) or sum by (node)(kube_node_status_allocatable{resource=\"memory\"}) * 0) / sum by (node)(kube_node_status_allocatable{resource=\"memory\"})",
           "refId": "A",
           "legendFormat": "{{node}}",
           "instant": true,
@@ -957,7 +962,12 @@
         "displayMode": "gradient",
         "showUnfilled": true,
         "valueMode": "color",
-        "namePlacement": "left",
+        "namePlacement": "top",
+        "text": {
+          "titleSize": 13,
+          "valueSize": 16
+        },
+        "minVizHeight": 10,
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -988,7 +998,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (node)(kube_pod_container_resource_requests{resource=\"cpu\"}) / sum by (node)(kube_node_status_allocatable{resource=\"cpu\"})",
+          "expr": "(sum by (node)(kube_pod_container_resource_requests{resource=\"cpu\"}) or sum by (node)(kube_node_status_allocatable{resource=\"cpu\"}) * 0) / sum by (node)(kube_node_status_allocatable{resource=\"cpu\"})",
           "refId": "A",
           "legendFormat": "{{node}}",
           "instant": true,
@@ -1028,7 +1038,12 @@
         "displayMode": "gradient",
         "showUnfilled": true,
         "valueMode": "color",
-        "namePlacement": "left",
+        "namePlacement": "top",
+        "text": {
+          "titleSize": 13,
+          "valueSize": 16
+        },
+        "minVizHeight": 10,
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -1237,7 +1252,12 @@
         "displayMode": "gradient",
         "showUnfilled": true,
         "valueMode": "color",
-        "namePlacement": "left",
+        "namePlacement": "top",
+        "text": {
+          "titleSize": 13,
+          "valueSize": 16
+        },
+        "minVizHeight": 10,
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -1303,7 +1323,12 @@
         "displayMode": "gradient",
         "showUnfilled": true,
         "valueMode": "color",
-        "namePlacement": "left",
+        "namePlacement": "top",
+        "text": {
+          "titleSize": 13,
+          "valueSize": 16
+        },
+        "minVizHeight": 10,
         "reduceOptions": {
           "calcs": [
             "lastNotNull"

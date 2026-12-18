@@ -16,6 +16,14 @@ from dashlib import bargauge, row, stat, table, target, thresholds, timeseries, 
 BY_NODE = "* on(instance) group_left(nodename) node_uname_info"
 NET_DEVICES = 'device!~"lo|cali.*|veth.*|tunl.*|vxlan.*|docker.*|kube.*"'
 
+def requested_share(resource):
+    # A node where no pod sets requests has no series at all, and the division would drop it.
+    # "or ... * 0" fills in 0 for those nodes, so every node shows up.
+    alloc = f'sum by (node)(kube_node_status_allocatable{{resource="{resource}"}})'
+    req = f'sum by (node)(kube_pod_container_resource_requests{{resource="{resource}"}})'
+    return f'({req} or {alloc} * 0) / {alloc}'
+
+
 panels = []
 
 # ---------------------------------------------------------------- health ----
@@ -77,13 +85,11 @@ panels.append(bargauge(
 panels.append(bargauge(
     "Memory requested vs allocatable",
     "Sum of the memory requests of pods on the node, divided by what the node can hand out. The scheduler uses requests, not real usage: near 100% means no new pod fits, even if the node looks idle.",
-    [target('sum by (node)(kube_pod_container_resource_requests{resource="memory"}) '
-            '/ sum by (node)(kube_node_status_allocatable{resource="memory"})', "{{node}}", instant=True)],
+    [target(f'{requested_share("memory")}', "{{node}}", instant=True)],
     x=8, y=y, h=7))
 panels.append(bargauge(
     "CPU requested vs allocatable", "Same idea as memory: CPU requests on the node / allocatable CPU.",
-    [target('sum by (node)(kube_pod_container_resource_requests{resource="cpu"}) '
-            '/ sum by (node)(kube_node_status_allocatable{resource="cpu"})', "{{node}}", instant=True)],
+    [target(f'{requested_share("cpu")}', "{{node}}", instant=True)],
     x=16, y=y, h=7))
 y += 7
 
