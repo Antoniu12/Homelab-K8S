@@ -6,12 +6,12 @@ kind: Deployment
 metadata:
   name: fitbit-fetch-data
 spec:
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app: fitbit-fetch-data
   strategy:
-    type: Recreate   # RWO PVC, one pod at a time
+    type: Recreate # RWO PVC, one pod at a time
   template:
     metadata:
       labels:
@@ -25,13 +25,32 @@ spec:
             - name: HEALTH_API_PROVIDER
               value: google
             - name: GOOGLE_CLIENT_ID
-              valueFrom: { secretKeyRef: { name: google-health-credentials, key: GOOGLE_CLIENT_ID } }
+              valueFrom:
+                {
+                  secretKeyRef:
+                    { name: google-health-credentials, key: GOOGLE_CLIENT_ID },
+                }
             - name: GOOGLE_CLIENT_SECRET
-              valueFrom: { secretKeyRef: { name: google-health-credentials, key: GOOGLE_CLIENT_SECRET } }
+              valueFrom:
+                {
+                  secretKeyRef:
+                    {
+                      name: google-health-credentials,
+                      key: GOOGLE_CLIENT_SECRET,
+                    },
+                }
             - name: INFLUXDB_USERNAME
-              valueFrom: { secretKeyRef: { name: google-health-credentials, key: INFLUXDB_USERNAME } }
+              valueFrom:
+                {
+                  secretKeyRef:
+                    { name: google-health-credentials, key: INFLUXDB_USERNAME },
+                }
             - name: INFLUXDB_PASSWORD
-              valueFrom: { secretKeyRef: { name: google-health-credentials, key: INFLUXDB_PASSWORD } }
+              valueFrom:
+                {
+                  secretKeyRef:
+                    { name: google-health-credentials, key: INFLUXDB_PASSWORD },
+                }
             - { name: INFLUXDB_VERSION, value: "1" }
             - { name: INFLUXDB_HOST, value: "192.168.1.42" }
             - { name: INFLUXDB_PORT, value: "8086" }
@@ -39,7 +58,7 @@ spec:
             - { name: TOKEN_FILE_PATH, value: /app/tokens/fitbit.token }
             - { name: FITBIT_LOG_FILE_PATH, value: /app/logs/fitbit.log }
             - { name: DEVICENAME, value: Fitbit Air }
-            - { name: LOCAL_TIMEZONE, value: Europe/Helsinki }
+            - { name: LOCAL_TIMEZONE, value: Europe/Bucharest }
           resources:
             requests: { cpu: 10m, memory: 64Mi }
             limits: { memory: 256Mi }
