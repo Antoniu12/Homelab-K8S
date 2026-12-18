@@ -74,7 +74,8 @@
           "query": "SELECT mean(\"value\") FROM \"RestingHR\" WHERE $timeFilter GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "RB",
@@ -85,7 +86,8 @@
           "query": "SELECT moving_average(mean(\"value\"), 30) FROM \"RestingHR\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "RS",
@@ -96,7 +98,8 @@
           "query": "SELECT stddev(\"value\") FROM \"RestingHR\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "RSD",
@@ -131,7 +134,8 @@
           "query": "SELECT mean(\"dailyRmssd\") FROM \"HRV\" WHERE $timeFilter GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "HB",
@@ -142,7 +146,8 @@
           "query": "SELECT moving_average(mean(\"dailyRmssd\"), 30) FROM \"HRV\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "HS",
@@ -153,7 +158,8 @@
           "query": "SELECT stddev(\"dailyRmssd\") FROM \"HRV\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "HSD",
@@ -188,7 +194,8 @@
           "query": "SELECT mean(\"value\") FROM \"BreathingRate\" WHERE $timeFilter GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "BRB",
@@ -199,7 +206,8 @@
           "query": "SELECT moving_average(mean(\"value\"), 30) FROM \"BreathingRate\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "BRS",
@@ -210,7 +218,8 @@
           "query": "SELECT stddev(\"value\") FROM \"BreathingRate\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "BRSD",
@@ -245,7 +254,8 @@
           "query": "SELECT mean(\"RelativeValue\") / mean(\"stddev30d\") FROM \"Skin Temperature Variation\" WHERE $timeFilter GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "SL",
@@ -256,7 +266,8 @@
           "query": "SELECT mean(\"minutesAsleep\") / 60 FROM \"Sleep Summary\" WHERE \"isMainSleep\" = 'True' AND $timeFilter GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "SM",
@@ -360,7 +371,8 @@
           "query": "SELECT mean(\"value\") FROM \"RestingHR\" WHERE $timeFilter GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "RB",
@@ -371,7 +383,8 @@
           "query": "SELECT moving_average(mean(\"value\"), 30) FROM \"RestingHR\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "RS",
@@ -382,7 +395,8 @@
           "query": "SELECT stddev(\"value\") FROM \"RestingHR\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "RSD",
@@ -417,7 +431,8 @@
           "query": "SELECT mean(\"dailyRmssd\") FROM \"HRV\" WHERE $timeFilter GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "HB",
@@ -428,7 +443,8 @@
           "query": "SELECT moving_average(mean(\"dailyRmssd\"), 30) FROM \"HRV\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "HS",
@@ -439,7 +455,8 @@
           "query": "SELECT stddev(\"dailyRmssd\") FROM \"HRV\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "HSD",
@@ -474,7 +491,8 @@
           "query": "SELECT mean(\"value\") FROM \"BreathingRate\" WHERE $timeFilter GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "BRB",
@@ -485,7 +503,8 @@
           "query": "SELECT moving_average(mean(\"value\"), 30) FROM \"BreathingRate\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "BRS",
@@ -496,7 +515,8 @@
           "query": "SELECT stddev(\"value\") FROM \"BreathingRate\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "BRSD",
@@ -531,7 +551,8 @@
           "query": "SELECT mean(\"RelativeValue\") / mean(\"stddev30d\") FROM \"Skin Temperature Variation\" WHERE $timeFilter GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "SX",
@@ -1373,7 +1394,8 @@
           "query": "SELECT mean(\"value\") FROM \"RestingHR\" WHERE $timeFilter GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "RB",
@@ -1384,7 +1406,8 @@
           "query": "SELECT moving_average(mean(\"value\"), 30) FROM \"RestingHR\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "DR",
@@ -1467,7 +1490,8 @@
           "query": "SELECT mean(\"dailyRmssd\") FROM \"HRV\" WHERE $timeFilter GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "HB",
@@ -1478,7 +1502,8 @@
           "query": "SELECT moving_average(mean(\"dailyRmssd\"), 30) FROM \"HRV\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "DH",
@@ -1640,7 +1665,8 @@
           "query": "SELECT last(\"age\") FROM \"Profile\" WHERE time > now() - 400d",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "AGR",
@@ -1665,7 +1691,8 @@
           "query": "SELECT mean(\"value\") FROM \"RestingHR\" WHERE time > now() - 7d",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "R7R",
@@ -1943,7 +1970,7 @@
     {
       "id": 21,
       "type": "row",
-      "title": "Trends",
+      "title": "Your baselines (last 30 days)",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -1955,6 +1982,595 @@
     },
     {
       "id": 22,
+      "type": "stat",
+      "title": "Resting heart rate",
+      "description": "Lower than the baseline is good. Baseline = your average over the last 30 days; normal range = baseline +/- 1 standard deviation (about 2 nights out of 3 fall inside it). The same baseline drives the stress and readiness scores.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "fitbit-influxdb"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 18
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "fitbit-influxdb"
+          },
+          "query": "SELECT last(\"value\") AS \"Today\", mean(\"value\") AS \"Baseline\", (mean(\"value\") - stddev(\"value\")) AS \"Low\", (mean(\"value\") + stddev(\"value\")) AS \"High\" FROM \"RestingHR\" WHERE time > now() - 30d",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "hide": false,
+          "alias": "$col"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bpm",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "Today|Last night"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "vertical",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 23,
+      "type": "stat",
+      "title": "HRV (RMSSD)",
+      "description": "Higher than the baseline is good. Baseline = your average over the last 30 days; normal range = baseline +/- 1 standard deviation (about 2 nights out of 3 fall inside it). The same baseline drives the stress and readiness scores.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "fitbit-influxdb"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 18
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "fitbit-influxdb"
+          },
+          "query": "SELECT last(\"dailyRmssd\") AS \"Today\", mean(\"dailyRmssd\") AS \"Baseline\", (mean(\"dailyRmssd\") - stddev(\"dailyRmssd\")) AS \"Low\", (mean(\"dailyRmssd\") + stddev(\"dailyRmssd\")) AS \"High\" FROM \"HRV\" WHERE time > now() - 30d",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "hide": false,
+          "alias": "$col"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "Today|Last night"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "vertical",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 24,
+      "type": "stat",
+      "title": "Breathing rate",
+      "description": "Breaths per minute during sleep; it rises with illness. Baseline = your average over the last 30 days; normal range = baseline +/- 1 standard deviation (about 2 nights out of 3 fall inside it). The same baseline drives the stress and readiness scores.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "fitbit-influxdb"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 18
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "fitbit-influxdb"
+          },
+          "query": "SELECT last(\"value\") AS \"Today\", mean(\"value\") AS \"Baseline\", (mean(\"value\") - stddev(\"value\")) AS \"Low\", (mean(\"value\") + stddev(\"value\")) AS \"High\" FROM \"BreathingRate\" WHERE time > now() - 30d",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "hide": false,
+          "alias": "$col"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "Today|Last night"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "vertical",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 25,
+      "type": "stat",
+      "title": "SpO2",
+      "description": "Average blood oxygen per night. Baseline = your average over the last 30 days; normal range = baseline +/- 1 standard deviation (about 2 nights out of 3 fall inside it). The same baseline drives the stress and readiness scores.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "fitbit-influxdb"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 18
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "fitbit-influxdb"
+          },
+          "query": "SELECT last(\"avg\") AS \"Today\", mean(\"avg\") AS \"Baseline\", (mean(\"avg\") - stddev(\"avg\")) AS \"Low\", (mean(\"avg\") + stddev(\"avg\")) AS \"High\" FROM \"SPO2\" WHERE time > now() - 30d",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "hide": false,
+          "alias": "$col"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "Today|Last night"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "vertical",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 26,
+      "type": "stat",
+      "title": "Sleep",
+      "description": "Hours asleep in the main sleep. Baseline = your average over the last 30 days; normal range = baseline +/- 1 standard deviation (about 2 nights out of 3 fall inside it). The same baseline drives the stress and readiness scores.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "fitbit-influxdb"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 22
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "fitbit-influxdb"
+          },
+          "query": "SELECT last(\"minutesAsleep\") / 60 AS \"Last night\", mean(\"minutesAsleep\") / 60 AS \"Baseline\", (mean(\"minutesAsleep\") - stddev(\"minutesAsleep\")) / 60 AS \"Low\", (mean(\"minutesAsleep\") + stddev(\"minutesAsleep\")) / 60 AS \"High\" FROM \"Sleep Summary\" WHERE \"isMainSleep\" = 'True' AND time > now() - 30d",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "hide": false,
+          "alias": "$col"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "h",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "Today|Last night"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "vertical",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 27,
+      "type": "stat",
+      "title": "Sleep efficiency",
+      "description": "Time asleep / time in bed. Baseline = your average over the last 30 days; normal range = baseline +/- 1 standard deviation (about 2 nights out of 3 fall inside it). The same baseline drives the stress and readiness scores.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "fitbit-influxdb"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 22
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "fitbit-influxdb"
+          },
+          "query": "SELECT last(\"efficiency\") AS \"Last night\", mean(\"efficiency\") AS \"Baseline\", (mean(\"efficiency\") - stddev(\"efficiency\")) AS \"Low\", (mean(\"efficiency\") + stddev(\"efficiency\")) AS \"High\" FROM \"Sleep Summary\" WHERE \"isMainSleep\" = 'True' AND time > now() - 30d",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "hide": false,
+          "alias": "$col"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "Today|Last night"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "vertical",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 28,
+      "type": "stat",
+      "title": "Skin temperature",
+      "description": "Nightly skin temperature; here the baseline and spread are Fitbit's own (30 days). Baseline = your average over the last 30 days; normal range = baseline +/- 1 standard deviation (about 2 nights out of 3 fall inside it). The same baseline drives the stress and readiness scores.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "fitbit-influxdb"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 22
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "fitbit-influxdb"
+          },
+          "query": "SELECT last(\"nightlyTemperatureCelsius\") AS \"Last night\", last(\"baselineTemperatureCelsius\") AS \"Baseline\", last(\"baselineTemperatureCelsius\") - last(\"stddev30d\") AS \"Low\", last(\"baselineTemperatureCelsius\") + last(\"stddev30d\") AS \"High\" FROM \"Skin Temperature Variation\" WHERE time > now() - 3d",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "hide": false,
+          "alias": "$col"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "decimals": 2,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "Today|Last night"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "vertical",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 29,
+      "type": "stat",
+      "title": "Steps per day",
+      "description": "Daily steps; 'Today' is the count so far. Baseline = your average over the last 30 days; normal range = baseline +/- 1 standard deviation (about 2 nights out of 3 fall inside it). The same baseline drives the stress and readiness scores.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "fitbit-influxdb"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 22
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "fitbit-influxdb"
+          },
+          "query": "SELECT last(\"value\") AS \"Today\", mean(\"value\") AS \"Baseline\", (mean(\"value\") - stddev(\"value\")) AS \"Low\", (mean(\"value\") + stddev(\"value\")) AS \"High\" FROM \"Total Steps\" WHERE time > now() - 30d",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "hide": false,
+          "alias": "$col"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "Today|Last night"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "vertical",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 30,
+      "type": "row",
+      "title": "Trends",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 26
+      },
+      "panels": []
+    },
+    {
+      "id": 31,
       "type": "timeseries",
       "title": "Readiness and stress",
       "description": "Derived readiness / recovery, 0-100 (not Fitbit's Daily Readiness). Readiness = 40 + 30*min(sleep hours / 8, 1) + 10*zH - 10*zR - 5*|zT|, clamped to 0-100, with the same z-scores as the stress score. A normal night with 8 h of sleep gives about 70. Derived nightly physiological stress, 0-100 (not Fitbit's own stress score). z = (last night - 30-day moving average) / stddev for resting HR (zR), HRV RMSSD (zH) and breathing rate (zB); zT = skin temperature deviation / its 30-day stddev. Stress = 30 + 12*(zR - zH) + 8*max(zB, 0) + 8*|zT|, clamped to 0-100. A normal night is about 30; >60 means the body is clearly under load (illness, alcohol, hard training, poor sleep).",
@@ -1966,7 +2582,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 18
+        "y": 27
       },
       "targets": [
         {
@@ -1978,7 +2594,8 @@
           "query": "SELECT mean(\"value\") FROM \"RestingHR\" WHERE $timeFilter GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "RB",
@@ -1989,7 +2606,8 @@
           "query": "SELECT moving_average(mean(\"value\"), 30) FROM \"RestingHR\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "RS",
@@ -2000,7 +2618,8 @@
           "query": "SELECT stddev(\"value\") FROM \"RestingHR\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "RSD",
@@ -2035,7 +2654,8 @@
           "query": "SELECT mean(\"dailyRmssd\") FROM \"HRV\" WHERE $timeFilter GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "HB",
@@ -2046,7 +2666,8 @@
           "query": "SELECT moving_average(mean(\"dailyRmssd\"), 30) FROM \"HRV\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "HS",
@@ -2057,7 +2678,8 @@
           "query": "SELECT stddev(\"dailyRmssd\") FROM \"HRV\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "HSD",
@@ -2092,7 +2714,8 @@
           "query": "SELECT mean(\"value\") FROM \"BreathingRate\" WHERE $timeFilter GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "BRB",
@@ -2103,7 +2726,8 @@
           "query": "SELECT moving_average(mean(\"value\"), 30) FROM \"BreathingRate\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "BRS",
@@ -2114,7 +2738,8 @@
           "query": "SELECT stddev(\"value\") FROM \"BreathingRate\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "BRSD",
@@ -2149,7 +2774,8 @@
           "query": "SELECT mean(\"RelativeValue\") / mean(\"stddev30d\") FROM \"Skin Temperature Variation\" WHERE $timeFilter GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "SL",
@@ -2160,7 +2786,8 @@
           "query": "SELECT mean(\"minutesAsleep\") / 60 FROM \"Sleep Summary\" WHERE \"isMainSleep\" = 'True' AND $timeFilter GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "SM",
@@ -2293,19 +2920,19 @@
       }
     },
     {
-      "id": 23,
+      "id": 32,
       "type": "timeseries",
       "title": "Resting heart rate",
-      "description": "Daily resting heart rate with 7-day and 30-day averages.",
+      "description": "Daily resting heart rate with a 7-day average, your 30-day baseline and the shaded normal range (baseline +/- 1 SD). Above the band = body under load.",
       "datasource": {
-        "type": "influxdb",
-        "uid": "fitbit-influxdb"
+        "type": "datasource",
+        "uid": "-- Mixed --"
       },
       "gridPos": {
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 26
+        "y": 35
       },
       "targets": [
         {
@@ -2339,6 +2966,53 @@
           "query": "SELECT moving_average(mean(\"value\"), 30) FROM \"RestingHR\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
+          "hide": false,
+          "alias": "v"
+        },
+        {
+          "refId": "S",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "fitbit-influxdb"
+          },
+          "query": "SELECT stddev(\"value\") FROM \"RestingHR\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "hide": true,
+          "alias": "v"
+        },
+        {
+          "refId": "SR",
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "type": "reduce",
+          "expression": "S",
+          "reducer": "last",
+          "settings": {
+            "mode": "dropNN"
+          },
+          "hide": true
+        },
+        {
+          "refId": "LO",
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "type": "math",
+          "expression": "$C - $SR",
+          "hide": false
+        },
+        {
+          "refId": "HI",
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "type": "math",
+          "expression": "$C + $SR",
           "hide": false
         }
       ],
@@ -2445,6 +3119,80 @@
                 "value": "never"
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "LO"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Normal low"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 0
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "never"
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 0
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": false,
+                  "viz": false
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "HI"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Normal range (+/-1 SD)"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 0
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "never"
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 15
+              },
+              {
+                "id": "custom.fillBelowTo",
+                "value": "Normal low"
+              }
+            ]
           }
         ]
       },
@@ -2461,19 +3209,19 @@
       }
     },
     {
-      "id": 24,
+      "id": 33,
       "type": "timeseries",
       "title": "HRV (RMSSD)",
-      "description": "Nightly HRV with 7-day and 30-day averages. A falling trend means accumulated fatigue.",
+      "description": "Nightly HRV with a 7-day average, your 30-day baseline and the shaded normal range (baseline +/- 1 SD). Below the band or a falling trend = accumulated fatigue.",
       "datasource": {
-        "type": "influxdb",
-        "uid": "fitbit-influxdb"
+        "type": "datasource",
+        "uid": "-- Mixed --"
       },
       "gridPos": {
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 26
+        "y": 35
       },
       "targets": [
         {
@@ -2507,6 +3255,53 @@
           "query": "SELECT moving_average(mean(\"dailyRmssd\"), 30) FROM \"HRV\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
+          "hide": false,
+          "alias": "v"
+        },
+        {
+          "refId": "S",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "fitbit-influxdb"
+          },
+          "query": "SELECT stddev(\"dailyRmssd\") FROM \"HRV\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "hide": true,
+          "alias": "v"
+        },
+        {
+          "refId": "SR",
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "type": "reduce",
+          "expression": "S",
+          "reducer": "last",
+          "settings": {
+            "mode": "dropNN"
+          },
+          "hide": true
+        },
+        {
+          "refId": "LO",
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "type": "math",
+          "expression": "$C - $SR",
+          "hide": false
+        },
+        {
+          "refId": "HI",
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "type": "math",
+          "expression": "$C + $SR",
           "hide": false
         }
       ],
@@ -2613,6 +3408,80 @@
                 "value": "never"
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "LO"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Normal low"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 0
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "never"
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 0
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": false,
+                  "viz": false
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "HI"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Normal range (+/-1 SD)"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 0
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "never"
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 15
+              },
+              {
+                "id": "custom.fillBelowTo",
+                "value": "Normal low"
+              }
+            ]
           }
         ]
       },
@@ -2629,7 +3498,7 @@
       }
     },
     {
-      "id": 25,
+      "id": 34,
       "type": "timeseries",
       "title": "Sleep stages per night",
       "description": "Main sleep of each night split by stage. The dashed line is the 7 h minimum.",
@@ -2641,7 +3510,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 34
+        "y": 43
       },
       "targets": [
         {
@@ -2819,7 +3688,7 @@
       }
     },
     {
-      "id": 26,
+      "id": 35,
       "type": "timeseries",
       "title": "Sleep quality",
       "description": "Sleep efficiency, share of deep + REM sleep and the lowest SpO2 of each night.",
@@ -2831,7 +3700,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 34
+        "y": 43
       },
       "targets": [
         {
@@ -2967,7 +3836,7 @@
       }
     },
     {
-      "id": 27,
+      "id": 36,
       "type": "timeseries",
       "title": "Steps per day",
       "description": "Daily steps with a 7-day average. The dashed line is the 10 000 goal.",
@@ -2979,7 +3848,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 42
+        "y": 51
       },
       "targets": [
         {
@@ -3104,7 +3973,7 @@
       }
     },
     {
-      "id": 28,
+      "id": 37,
       "type": "timeseries",
       "title": "Active zone minutes per week",
       "description": "Weekly active zone minutes (Monday to Sunday, UTC). The dashed line is the WHO target of 150.",
@@ -3116,7 +3985,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 42
+        "y": 51
       },
       "targets": [
         {
@@ -3203,7 +4072,7 @@
       }
     },
     {
-      "id": 29,
+      "id": 38,
       "type": "timeseries",
       "title": "SpO2 per night",
       "description": "Average and lowest blood oxygen per night.",
@@ -3215,7 +4084,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 50
+        "y": 59
       },
       "targets": [
         {
@@ -3333,19 +4202,19 @@
       }
     },
     {
-      "id": 30,
+      "id": 39,
       "type": "timeseries",
       "title": "Breathing rate",
-      "description": "Breaths per minute during sleep, with a 7-day average.",
+      "description": "Breaths per minute during sleep, with a 7-day average, 30-day baseline and normal range (+/- 1 SD).",
       "datasource": {
-        "type": "influxdb",
-        "uid": "fitbit-influxdb"
+        "type": "datasource",
+        "uid": "-- Mixed --"
       },
       "gridPos": {
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 50
+        "y": 59
       },
       "targets": [
         {
@@ -3368,6 +4237,64 @@
           "query": "SELECT moving_average(mean(\"value\"), 7) FROM \"BreathingRate\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
+          "hide": false
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "fitbit-influxdb"
+          },
+          "query": "SELECT moving_average(mean(\"value\"), 30) FROM \"BreathingRate\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms GROUP BY time(1d,12h) fill(none)",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "hide": false,
+          "alias": "v"
+        },
+        {
+          "refId": "S",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "fitbit-influxdb"
+          },
+          "query": "SELECT stddev(\"value\") FROM \"BreathingRate\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms",
+          "rawQuery": true,
+          "resultFormat": "time_series",
+          "hide": true,
+          "alias": "v"
+        },
+        {
+          "refId": "SR",
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "type": "reduce",
+          "expression": "S",
+          "reducer": "last",
+          "settings": {
+            "mode": "dropNN"
+          },
+          "hide": true
+        },
+        {
+          "refId": "LO",
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "type": "math",
+          "expression": "$C - $SR",
+          "hide": false
+        },
+        {
+          "refId": "HI",
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "type": "math",
+          "expression": "$C + $SR",
           "hide": false
         }
       ],
@@ -3434,6 +4361,121 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "30-day baseline"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    10,
+                    10
+                  ]
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 1
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 0
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "never"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "LO"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Normal low"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 0
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "never"
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 0
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": false,
+                  "viz": false
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "HI"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Normal range (+/-1 SD)"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 0
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "never"
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 15
+              },
+              {
+                "id": "custom.fillBelowTo",
+                "value": "Normal low"
+              }
+            ]
           }
         ]
       },
@@ -3450,7 +4492,7 @@
       }
     },
     {
-      "id": 31,
+      "id": 40,
       "type": "timeseries",
       "title": "Skin temperature deviation",
       "description": "Nightly deviation from your skin temperature baseline.",
@@ -3462,7 +4504,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 50
+        "y": 59
       },
       "targets": [
         {
@@ -3537,7 +4579,7 @@
       }
     },
     {
-      "id": 32,
+      "id": 41,
       "type": "timeseries",
       "title": "VO2 max",
       "description": "Fitbit's VO2 max next to the Uth estimate from the 7-day average resting HR (see the VO2 max stats above), in ml/kg/min.",
@@ -3549,7 +4591,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 58
+        "y": 67
       },
       "targets": [
         {
@@ -3572,7 +4614,8 @@
           "query": "SELECT moving_average(mean(\"value\"), 7) FROM \"RestingHR\" WHERE time >= ${__from}ms - 30d AND time <= ${__to}ms GROUP BY time(1d,12h) fill(none)",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "AG",
@@ -3583,7 +4626,8 @@
           "query": "SELECT last(\"age\") FROM \"Profile\" WHERE time > now() - 400d",
           "rawQuery": true,
           "resultFormat": "time_series",
-          "hide": true
+          "hide": true,
+          "alias": "v"
         },
         {
           "refId": "AGR",
@@ -3711,7 +4755,7 @@
       }
     },
     {
-      "id": 33,
+      "id": 42,
       "type": "timeseries",
       "title": "Weight",
       "description": "Weight entries and BMI over the last year.",
@@ -3723,7 +4767,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 58
+        "y": 67
       },
       "targets": [
         {
@@ -3837,7 +4881,7 @@
       "timeFrom": "365d"
     },
     {
-      "id": 34,
+      "id": 43,
       "type": "timeseries",
       "title": "Heart rate",
       "description": "Heart rate over the selected range (average and maximum per interval).",
@@ -3849,7 +4893,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 66
+        "y": 75
       },
       "targets": [
         {
@@ -3975,7 +5019,7 @@
       }
     },
     {
-      "id": 35,
+      "id": 44,
       "type": "table",
       "title": "Activities",
       "datasource": {
@@ -3987,7 +5031,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 74
+        "y": 83
       },
       "targets": [
         {

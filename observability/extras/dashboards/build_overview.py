@@ -23,6 +23,9 @@ _ids = iter(range(1, 1000))
 def iq(ref, q, hide=False, alias=None, fmt="time_series"):
     t = {"refId": ref, "datasource": DS, "query": q, "rawQuery": True,
          "resultFormat": fmt, "hide": hide}
+    # Hidden queries feed server-side expressions. A common alias gives them the same
+    # series name, so Math can combine them without "items dropped from union" warnings.
+    alias = alias or ("v" if hide else None)
     if alias:
         t["alias"] = alias
     return t
@@ -192,6 +195,49 @@ def row(title, y, collapsed=False):
             "gridPos": {"h": 1, "w": 24, "x": 0, "y": y}, "panels": []}
 
 
+BASELINE_DESC = ("Baseline = your average over the last 30 days; normal range = baseline +/- 1 standard "
+                 "deviation (about 2 nights out of 3 fall inside it). The same baseline drives the "
+                 "stress and readiness scores.")
+
+
+def band(meas, field):
+    """30-day moving baseline with a shaded +/- 1 SD band (expressions LO/HI)."""
+    return [
+        iq("C", f'SELECT moving_average(mean("{field}"), 30) FROM "{meas}" WHERE {EXT} {DAY}', alias="v"),
+        iq("S", f'SELECT stddev("{field}") FROM "{meas}" WHERE {EXT}', True), reduce("SR", "S"),
+        math("LO", "$C - $SR"), math("HI", "$C + $SR"),
+    ]
+
+
+def band_overrides():
+    flat = [{"id": "custom.lineWidth", "value": 0}, {"id": "custom.showPoints", "value": "never"}]
+    return [name("C", "30-day baseline", "text", dashed()),
+            name("LO", "Normal low", "text", flat + [{"id": "custom.fillOpacity", "value": 0},
+                                                      {"id": "custom.hideFrom", "value": {"legend": True, "tooltip": False, "viz": False}}]),
+            name("HI", "Normal range (+/-1 SD)", "text", flat + [{"id": "custom.fillOpacity", "value": 15},
+                                                                 {"id": "custom.fillBelowTo", "value": "Normal low"}])]
+
+
+def base_q(meas, field, where="", scale="", now_label="Today"):
+    f = f'"{field}"'
+    return iq("A", f'SELECT last({f}){scale} AS "{now_label}", mean({f}){scale} AS "Baseline", '
+                   f'(mean({f}) - stddev({f})){scale} AS "Low", (mean({f}) + stddev({f})){scale} AS "High" '
+                   f'FROM "{meas}" WHERE {where}time > now() - 30d', alias="$col")
+
+
+def base_stat(title, target, x, y, unit, desc, decimals=0):
+    return {
+        "id": next(_ids), "type": "stat", "title": title, "description": desc + " " + BASELINE_DESC,
+        "datasource": DS, "gridPos": {"h": 4, "w": 6, "x": x, "y": y}, "targets": [target],
+        "fieldConfig": {"defaults": {"unit": unit, "decimals": decimals, "color": {"mode": "fixed", "fixedColor": "text"}},
+                        "overrides": [{"matcher": {"id": "byRegexp", "options": "Today|Last night"},
+                                       "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "blue"}}]}]},
+        "options": {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": False},
+                    "colorMode": "value", "graphMode": "none", "textMode": "value_and_name",
+                    "justifyMode": "center", "orientation": "vertical", "wideLayout": True},
+    }
+
+
 def build():
     panels = []
     y = 0
@@ -280,6 +326,30 @@ def build():
                        "the collector or the Google token has a problem.", fields="/^Time$/", color_mode="value", w=3))
     y += 4
 
+    # --- Baselines --------------------------------------------------------------------
+    panels.append(row("Your baselines (last 30 days)", y)); y += 1
+    panels.append(base_stat("Resting heart rate", base_q("RestingHR", "value"), 0, y, "bpm",
+                            "Lower than the baseline is good."))
+    panels.append(base_stat("HRV (RMSSD)", base_q("HRV", "dailyRmssd"), 6, y, "ms",
+                            "Higher than the baseline is good.", 1))
+    panels.append(base_stat("Breathing rate", base_q("BreathingRate", "value"), 12, y, "none",
+                            "Breaths per minute during sleep; it rises with illness.", 1))
+    panels.append(base_stat("SpO2", base_q("SPO2", "avg"), 18, y, "percent",
+                            "Average blood oxygen per night.", 1))
+    y += 4
+    panels.append(base_stat("Sleep", base_q("Sleep Summary", "minutesAsleep", MAIN_SLEEP, " / 60", "Last night"),
+                            0, y, "h", "Hours asleep in the main sleep.", 1))
+    panels.append(base_stat("Sleep efficiency", base_q("Sleep Summary", "efficiency", MAIN_SLEEP, "", "Last night"),
+                            6, y, "percent", "Time asleep / time in bed."))
+    panels.append(base_stat("Skin temperature", iq("A",
+        'SELECT last("nightlyTemperatureCelsius") AS "Last night", last("baselineTemperatureCelsius") AS "Baseline", '
+        'last("baselineTemperatureCelsius") - last("stddev30d") AS "Low", last("baselineTemperatureCelsius") + last("stddev30d") AS "High" '
+        'FROM "Skin Temperature Variation" WHERE time > now() - 3d', alias="$col"),
+        12, y, "celsius", "Nightly skin temperature; here the baseline and spread are Fitbit's own (30 days).", 2))
+    panels.append(base_stat("Steps per day", base_q("Total Steps", "value"), 18, y, "none",
+                            "Daily steps; 'Today' is the count so far."))
+    y += 4
+
     # --- Trends ---------------------------------------------------------------------
     panels.append(row("Trends", y)); y += 1
     zone = steps((40, "yellow"), (60, "green"))
@@ -291,16 +361,18 @@ def build():
     panels.append(series("Resting heart rate", [
         iq("A", f'SELECT mean("value") FROM "RestingHR" WHERE $timeFilter {DAY}'),
         iq("B", f'SELECT moving_average(mean("value"), 7) FROM "RestingHR" WHERE {EXT} {DAY}'),
-        iq("C", f'SELECT moving_average(mean("value"), 30) FROM "RestingHR" WHERE {EXT} {DAY}')],
-        0, y, 12, 8, "bpm", "Daily resting heart rate with 7-day and 30-day averages.", points="always",
-        overrides=[name("A", "RHR", "red"), name("B", "7-day avg", "yellow"), name("C", "30-day baseline", "text", dashed())]))
+        *band("RestingHR", "value")],
+        0, y, 12, 8, "bpm", "Daily resting heart rate with a 7-day average, your 30-day baseline and the "
+        "shaded normal range (baseline +/- 1 SD). Above the band = body under load.", points="always",
+        overrides=[name("A", "RHR", "red"), name("B", "7-day avg", "yellow")] + band_overrides()))
     panels.append(series("HRV (RMSSD)", [
         iq("A", f'SELECT mean("dailyRmssd") FROM "HRV" WHERE $timeFilter {DAY}'),
         iq("B", f'SELECT moving_average(mean("dailyRmssd"), 7) FROM "HRV" WHERE {EXT} {DAY}'),
-        iq("C", f'SELECT moving_average(mean("dailyRmssd"), 30) FROM "HRV" WHERE {EXT} {DAY}')],
-        12, y, 12, 8, "ms", "Nightly HRV with 7-day and 30-day averages. A falling trend means accumulated fatigue.",
+        *band("HRV", "dailyRmssd")],
+        12, y, 12, 8, "ms", "Nightly HRV with a 7-day average, your 30-day baseline and the shaded normal range "
+        "(baseline +/- 1 SD). Below the band or a falling trend = accumulated fatigue.",
         points="always",
-        overrides=[name("A", "HRV", "purple"), name("B", "7-day avg", "blue"), name("C", "30-day baseline", "text", dashed())]))
+        overrides=[name("A", "HRV", "purple"), name("B", "7-day avg", "blue")] + band_overrides()))
     y += 8
 
     panels.append(series("Sleep stages per night", [
@@ -344,9 +416,11 @@ def build():
         overrides=[name("A", "Average", "blue"), name("B", "Lowest", "red")]))
     panels.append(series("Breathing rate", [
         iq("A", 'SELECT "value" FROM "BreathingRate" WHERE $timeFilter'),
-        iq("B", f'SELECT moving_average(mean("value"), 7) FROM "BreathingRate" WHERE {EXT} {DAY}')],
-        8, y, 8, 8, "none", "Breaths per minute during sleep, with a 7-day average.", points="always", decimals=1,
-        overrides=[name("A", "Breaths/min", "green"), name("B", "7-day avg", "yellow")]))
+        iq("B", f'SELECT moving_average(mean("value"), 7) FROM "BreathingRate" WHERE {EXT} {DAY}'),
+        *band("BreathingRate", "value")],
+        8, y, 8, 8, "none", "Breaths per minute during sleep, with a 7-day average, 30-day baseline and "
+        "normal range (+/- 1 SD).", points="always", decimals=1,
+        overrides=[name("A", "Breaths/min", "green"), name("B", "7-day avg", "yellow")] + band_overrides()))
     panels.append(series("Skin temperature deviation", [
         iq("A", 'SELECT "RelativeValue" FROM "Skin Temperature Variation" WHERE $timeFilter')],
         16, y, 8, 8, "celsius", "Nightly deviation from your skin temperature baseline.", draw="bars", decimals=2,
