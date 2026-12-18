@@ -12,6 +12,22 @@ grafana:
     plugins:
       preinstall_auto_update: false
       preinstall_disabled: true
+  # The ~30 bundled dashboards are replaced by our own focused ones in
+  # observability/extras/dashboards (Kubernetes Cluster, Proxmox host).
+  defaultDashboardsEnabled: false
+
+# kubeadm binds etcd, kube-controller-manager, kube-scheduler and kube-proxy metrics to
+# 127.0.0.1, so Prometheus can never reach them: they only produce permanent TargetDown /
+# *Unreachable alerts. Stop scraping them (this also drops their alert rules) until the
+# bind addresses are changed on purpose.
+kubeEtcd:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
 
 # Phase 2 (after adoption, in a separate commit): uncomment to keep data across
 # restarts and to cap memory on the 4 GiB workers.
