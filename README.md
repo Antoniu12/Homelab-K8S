@@ -148,6 +148,6 @@ permanent TargetDown alerts.
 
 ## After adoption
 
-- Persistence and limits for Prometheus/Grafana (the commented block in `observability/values.yaml`).
+- ~~Persistence and limits for Prometheus/Grafana~~ done: 10 GiB / 2 GiB local-path volumes, see `observability/values.yaml`.
 - NetworkPolicies and Pod Security Admission on the app namespaces.
 - Move from ingress-nginx (retired upstream in March 2026) to Gateway API.

@@ -15,6 +15,19 @@ grafana:
   # The ~30 bundled dashboards are replaced by our own focused ones in
   # observability/extras/dashboards (Kubernetes Cluster, Proxmox host).
   defaultDashboardsEnabled: false
+  # Keep Grafana's own database (users, preferences, starred dashboards) across restarts.
+  # Dashboards and datasources do not need it: they are provisioned from this repo.
+  persistence:
+    enabled: true
+    storageClassName: local-path
+    size: 2Gi
+  # SQLite on a ReadWriteOnce volume: stop the old pod before starting the new one.
+  deploymentStrategy:
+    type: Recreate
+  # Grafana container only (sidecars are separate); the whole pod peaked at ~950 MiB on startup.
+  resources:
+    requests: { cpu: 50m, memory: 256Mi }
+    limits: { memory: 1Gi }
 
 # kubeadm binds etcd, kube-controller-manager, kube-scheduler and kube-proxy metrics to
 # 127.0.0.1, so Prometheus can never reach them: they only produce permanent TargetDown /
@@ -29,28 +42,20 @@ kubeScheduler:
 kubeProxy:
   enabled: false
 
-# Phase 2 (after adoption, in a separate commit): uncomment to keep data across
-# restarts and to cap memory on the 4 GiB workers.
-#
-# prometheus:
-#   prometheusSpec:
-#     retention: 10d
-#     resources:
-#       requests: { cpu: 200m, memory: 512Mi }
-#       limits: { memory: 1Gi }
-#     storageSpec:
-#       volumeClaimTemplate:
-#         spec:
-#           storageClassName: local-path
-#           accessModes: ["ReadWriteOnce"]
-#           resources:
-#             requests:
-#               storage: 10Gi
-# grafana:
-#   persistence:
-#     enabled: true
-#     storageClassName: local-path
-#     size: 2Gi
-#   resources:
-#     requests: { cpu: 50m, memory: 128Mi }
-#     limits: { memory: 256Mi }
+prometheus:
+  prometheusSpec:
+    retention: 10d
+    # Measured peak ~370 MiB; the limit leaves room for more series (Proxmox, new apps).
+    resources:
+      requests: { cpu: 200m, memory: 512Mi }
+      limits: { memory: 1536Mi }
+    # Keep the TSDB across pod restarts. local-path creates the volume on the node where
+    # the pod first lands, and from then on Prometheus can only run on that node.
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: local-path
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 10Gi
